@@ -1,0 +1,25 @@
+versions: {'python': '3.14.10', 'numpy': '2.5.4', 'scikit-learn': '1.9.1', 'torch': '2.15.0', 'pandas': '3.0.4', 'cpus': 12, 'quick': False}
+train_clean.txt  listed 12812, kept 12812, dropped 0
+val_clean.txt    listed 712, kept 712, dropped 0
+Classes: {'acuteOtitis': 0, 'noTM': 1, 'normal': 2, 'perforation': 3, 'retraction': 4, 'serousOtitis': 5, 'serousOtitisRetraction': 6, 'ventilationTube': 7}
+train groups (visits): 7602 | val images with a visit seen in train: 0/712 (should be 0)
+[   22 s] knn   fitted in 18.6 s
+[   40 s] lr    fitted in 18.4 s
+[  204 s] tree  fitted in 163.2 s
+[  211 s] rf    fitted in 7.4 s
+[  238 s] gb    fitted in 27.3 s
+[  246 s] svm   fitted in 7.4 s
+[  265 s] mlp   fitted in 5.3 s
+[  265 s] kNN                          val bal 0.8112  F1 0.7686  acc 0.8750 | train bal 1.0000 | recorded bal 0.8112 F1 0.7686 -> match / match
+[  265 s] Logistic regression          val bal 0.8190  F1 0.7882  acc 0.8820 | train bal 0.9802 | recorded bal 0.819 F1 None -> match / not recorded
+[  265 s] Decision tree                val bal 0.7566  F1 0.6718  acc 0.7753 | train bal 0.9123 | recorded bal 0.7566 F1 0.6718 -> match / match
+[  266 s] Random forest                val bal 0.8045  F1 0.7957  acc 0.8933 | train bal 0.9956 | recorded bal 0.8045 F1 0.7957 -> match / match
+[  266 s] Gradient boosting            val bal 0.7767  F1 0.8053  acc 0.8989 | train bal 1.0000 | recorded bal 0.7767 F1 0.8053 -> match / match
+[  266 s] SVM (RBF)                    val bal 0.8053  F1 0.8237  acc 0.9059 | train bal 0.9974 | recorded bal 0.804 F1 0.8247 -> MISMATCH / MISMATCH
+[  266 s] MLP                          val bal 0.7639  F1 0.7757  acc 0.8989 | train bal 0.9611 | recorded bal 0.7639 F1 0.7757 -> match / match
+[  266 s] Fine-tuned ResNet18 (deep)   val bal 0.8042  F1 0.7424  acc 0.8638 | train bal 0.9340 | recorded bal 0.8042 F1 0.7424 -> match / match
+[  284 s] MLP val balanced accuracy over seeds: {470: 0.7639, 471: 0.7493, 472: 0.7742, 473: 0.7587, 474: 0.7479}
+[  284 s] bootstrap done: {'rank1_share_balanced_accuracy': {'knn': 0.2515, 'lr': 0.4905, 'tree': 0.0015, 'rf': 0.0695, 'gb': 0.001, 'svm': 0.071, 'mlp': 0.0, 'deep': 0.115}, 'rank1_share_macro_f1': {'knn': 0.0, 'lr': 0.0045, 'tree': 0.0, 'rf': 0.032, 'gb': 0.079, 'svm': 0.8805, 'mlp': 0.004, 'deep': 0.0}}
+[  284 s] errors: all-wrong 28, all-right 507, oracle 0.961, mean Jaccard 0.509 | deep ECE 0.034
+[  284 s] reproduction mismatches: [('svm', 'balanced_accuracy'), ('svm', 'macro_f1')]
+[  284 s] written: out/final_results.json and val_predictions.csv

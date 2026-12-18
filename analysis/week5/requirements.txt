@@ -1,0 +1,11 @@
+# CUDA 12.4 build of torch/torchvision, for the 2x H100 nodes. Install with:
+#   pip install --extra-index-url https://download.pytorch.org/whl/cu124 -r requirements.txt
+# (--extra-index-url, not --index-url: the PyTorch index doesn't host numpy/pandas/etc., so pip
+# needs to fall back to PyPI for those.)
+torch
+torchvision
+numpy
+pandas
+scikit-learn
+matplotlib
+pillow

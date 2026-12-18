@@ -1,0 +1,2260 @@
+{
+  "env": {
+    "python": "3.14.10",
+    "numpy": "2.5.4",
+    "scikit-learn": "1.9.1",
+    "torch": "2.15.0",
+    "pandas": "3.0.4",
+    "cpus": 12,
+    "quick": false
+  },
+  "seed": 470,
+  "data": {
+    "classes": [
+      "acuteOtitis",
+      "noTM",
+      "normal",
+      "perforation",
+      "retraction",
+      "serousOtitis",
+      "serousOtitisRetraction",
+      "ventilationTube"
+    ],
+    "n_train": 12812,
+    "n_val": 712,
+    "train_visits": 7602,
+    "val_visits": 423,
+    "val_shared_visits": 0,
+    "train_counts": {
+      "acuteOtitis": 433,
+      "noTM": 1612,
+      "normal": 8131,
+      "perforation": 1020,
+      "retraction": 559,
+      "serousOtitis": 531,
+      "serousOtitisRetraction": 300,
+      "ventilationTube": 226
+    },
+    "val_counts": {
+      "acuteOtitis": 24,
+      "noTM": 90,
+      "normal": 452,
+      "perforation": 57,
+      "retraction": 31,
+      "serousOtitis": 29,
+      "serousOtitisRetraction": 17,
+      "ventilationTube": 12
+    }
+  },
+  "methods": [
+    "knn",
+    "lr",
+    "tree",
+    "rf",
+    "gb",
+    "svm",
+    "mlp",
+    "deep"
+  ],
+  "results": {
+    "knn": {
+      "name": "kNN",
+      "balanced_accuracy": 0.8112,
+      "macro_f1": 0.7686,
+      "accuracy": 0.875,
+      "train_balanced_accuracy": 1.0,
+      "train_macro_f1": 1.0,
+      "per_class": {
+        "acuteOtitis": {
+          "precision": 0.5429,
+          "recall": 0.7917,
+          "f1": 0.6441,
+          "n": 24
+        },
+        "noTM": {
+          "precision": 0.9205,
+          "recall": 0.9,
+          "f1": 0.9101,
+          "n": 90
+        },
+        "normal": {
+          "precision": 0.9737,
+          "recall": 0.9004,
+          "f1": 0.9356,
+          "n": 452
+        },
+        "perforation": {
+          "precision": 0.8125,
+          "recall": 0.9123,
+          "f1": 0.8595,
+          "n": 57
+        },
+        "retraction": {
+          "precision": 0.5,
+          "recall": 0.7419,
+          "f1": 0.5974,
+          "n": 31
+        },
+        "serousOtitis": {
+          "precision": 0.5806,
+          "recall": 0.6207,
+          "f1": 0.6,
+          "n": 29
+        },
+        "serousOtitisRetraction": {
+          "precision": 0.6667,
+          "recall": 0.7059,
+          "f1": 0.6857,
+          "n": 17
+        },
+        "ventilationTube": {
+          "precision": 0.9167,
+          "recall": 0.9167,
+          "f1": 0.9167,
+          "n": 12
+        }
+      },
+      "confusion": [
+        [
+          19,
+          1,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0
+        ],
+        [
+          2,
+          81,
+          2,
+          3,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          4,
+          407,
+          7,
+          17,
+          7,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          2,
+          52,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          3,
+          1,
+          23,
+          0,
+          3,
+          0
+        ],
+        [
+          4,
+          0,
+          4,
+          0,
+          1,
+          18,
+          2,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          1,
+          1,
+          2,
+          12,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          11
+        ]
+      ],
+      "hyperparameters": {
+        "metric": "cosine",
+        "n_neighbors": 5,
+        "weights": "distance"
+      },
+      "cv_balanced_accuracy": 0.9357,
+      "fit_time_s": 18.5532
+    },
+    "lr": {
+      "name": "Logistic regression",
+      "balanced_accuracy": 0.819,
+      "macro_f1": 0.7882,
+      "accuracy": 0.882,
+      "train_balanced_accuracy": 0.9802,
+      "train_macro_f1": 0.9381,
+      "per_class": {
+        "acuteOtitis": {
+          "precision": 0.68,
+          "recall": 0.7083,
+          "f1": 0.6939,
+          "n": 24
+        },
+        "noTM": {
+          "precision": 0.9277,
+          "recall": 0.8556,
+          "f1": 0.8902,
+          "n": 90
+        },
+        "normal": {
+          "precision": 0.9741,
+          "recall": 0.9159,
+          "f1": 0.9441,
+          "n": 452
+        },
+        "perforation": {
+          "precision": 0.85,
+          "recall": 0.8947,
+          "f1": 0.8718,
+          "n": 57
+        },
+        "retraction": {
+          "precision": 0.4545,
+          "recall": 0.8065,
+          "f1": 0.5814,
+          "n": 31
+        },
+        "serousOtitis": {
+          "precision": 0.5714,
+          "recall": 0.6897,
+          "f1": 0.625,
+          "n": 29
+        },
+        "serousOtitisRetraction": {
+          "precision": 0.7222,
+          "recall": 0.7647,
+          "f1": 0.7429,
+          "n": 17
+        },
+        "ventilationTube": {
+          "precision": 1.0,
+          "recall": 0.9167,
+          "f1": 0.9565,
+          "n": 12
+        }
+      },
+      "confusion": [
+        [
+          17,
+          1,
+          0,
+          0,
+          0,
+          4,
+          2,
+          0
+        ],
+        [
+          2,
+          77,
+          1,
+          4,
+          6,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          3,
+          414,
+          4,
+          18,
+          9,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          51,
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          3,
+          0,
+          25,
+          0,
+          2,
+          0
+        ],
+        [
+          2,
+          0,
+          5,
+          0,
+          1,
+          20,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          2,
+          13,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          11
+        ]
+      ],
+      "hyperparameters": {
+        "C": 0.01,
+        "class_weight": "balanced"
+      },
+      "cv_balanced_accuracy": 0.9539,
+      "fit_time_s": 18.4156
+    },
+    "tree": {
+      "name": "Decision tree",
+      "balanced_accuracy": 0.7566,
+      "macro_f1": 0.6718,
+      "accuracy": 0.7753,
+      "train_balanced_accuracy": 0.9123,
+      "train_macro_f1": 0.7871,
+      "per_class": {
+        "acuteOtitis": {
+          "precision": 0.5938,
+          "recall": 0.7917,
+          "f1": 0.6786,
+          "n": 24
+        },
+        "noTM": {
+          "precision": 0.79,
+          "recall": 0.8778,
+          "f1": 0.8316,
+          "n": 90
+        },
+        "normal": {
+          "precision": 0.9777,
+          "recall": 0.7743,
+          "f1": 0.8642,
+          "n": 452
+        },
+        "perforation": {
+          "precision": 0.75,
+          "recall": 0.7368,
+          "f1": 0.7434,
+          "n": 57
+        },
+        "retraction": {
+          "precision": 0.2561,
+          "recall": 0.6774,
+          "f1": 0.3717,
+          "n": 31
+        },
+        "serousOtitis": {
+          "precision": 0.4043,
+          "recall": 0.6552,
+          "f1": 0.5,
+          "n": 29
+        },
+        "serousOtitisRetraction": {
+          "precision": 0.5,
+          "recall": 0.7059,
+          "f1": 0.5854,
+          "n": 17
+        },
+        "ventilationTube": {
+          "precision": 0.7692,
+          "recall": 0.8333,
+          "f1": 0.8,
+          "n": 12
+        }
+      },
+      "confusion": [
+        [
+          19,
+          1,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0
+        ],
+        [
+          3,
+          79,
+          1,
+          1,
+          6,
+          0,
+          0,
+          0
+        ],
+        [
+          7,
+          13,
+          350,
+          11,
+          43,
+          20,
+          6,
+          2
+        ],
+        [
+          1,
+          2,
+          3,
+          42,
+          9,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          2,
+          2,
+          21,
+          1,
+          3,
+          0
+        ],
+        [
+          2,
+          1,
+          2,
+          0,
+          1,
+          19,
+          3,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2,
+          3,
+          12,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          10
+        ]
+      ],
+      "hyperparameters": {
+        "criterion": "entropy",
+        "class_weight": "balanced",
+        "max_depth": 7,
+        "min_samples_leaf": 20
+      },
+      "cv_balanced_accuracy": 0.8491,
+      "fit_time_s": 163.1655
+    },
+    "rf": {
+      "name": "Random forest",
+      "balanced_accuracy": 0.8045,
+      "macro_f1": 0.7957,
+      "accuracy": 0.8933,
+      "train_balanced_accuracy": 0.9956,
+      "train_macro_f1": 0.9727,
+      "per_class": {
+        "acuteOtitis": {
+          "precision": 0.6538,
+          "recall": 0.7083,
+          "f1": 0.68,
+          "n": 24
+        },
+        "noTM": {
+          "precision": 0.9302,
+          "recall": 0.8889,
+          "f1": 0.9091,
+          "n": 90
+        },
+        "normal": {
+          "precision": 0.9592,
+          "recall": 0.9358,
+          "f1": 0.9474,
+          "n": 452
+        },
+        "perforation": {
+          "precision": 0.8621,
+          "recall": 0.8772,
+          "f1": 0.8696,
+          "n": 57
+        },
+        "retraction": {
+          "precision": 0.5435,
+          "recall": 0.8065,
+          "f1": 0.6494,
+          "n": 31
+        },
+        "serousOtitis": {
+          "precision": 0.6333,
+          "recall": 0.6552,
+          "f1": 0.6441,
+          "n": 29
+        },
+        "serousOtitisRetraction": {
+          "precision": 0.7857,
+          "recall": 0.6471,
+          "f1": 0.7097,
+          "n": 17
+        },
+        "ventilationTube": {
+          "precision": 1.0,
+          "recall": 0.9167,
+          "f1": 0.9565,
+          "n": 12
+        }
+      },
+      "confusion": [
+        [
+          17,
+          1,
+          0,
+          0,
+          0,
+          6,
+          0,
+          0
+        ],
+        [
+          2,
+          80,
+          4,
+          2,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          5,
+          2,
+          423,
+          5,
+          14,
+          3,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          3,
+          50,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          4,
+          0,
+          25,
+          0,
+          2,
+          0
+        ],
+        [
+          1,
+          0,
+          7,
+          0,
+          1,
+          19,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          1,
+          2,
+          2,
+          11,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          11
+        ]
+      ],
+      "hyperparameters": {
+        "n_estimators": 400,
+        "class_weight": "balanced"
+      },
+      "cv_balanced_accuracy": null,
+      "fit_time_s": 7.3722
+    },
+    "gb": {
+      "name": "Gradient boosting",
+      "balanced_accuracy": 0.7767,
+      "macro_f1": 0.8053,
+      "accuracy": 0.8989,
+      "train_balanced_accuracy": 1.0,
+      "train_macro_f1": 1.0,
+      "per_class": {
+        "acuteOtitis": {
+          "precision": 0.7727,
+          "recall": 0.7083,
+          "f1": 0.7391,
+          "n": 24
+        },
+        "noTM": {
+          "precision": 0.9398,
+          "recall": 0.8667,
+          "f1": 0.9017,
+          "n": 90
+        },
+        "normal": {
+          "precision": 0.9263,
+          "recall": 0.9735,
+          "f1": 0.9493,
+          "n": 452
+        },
+        "perforation": {
+          "precision": 0.9038,
+          "recall": 0.8246,
+          "f1": 0.8624,
+          "n": 57
+        },
+        "retraction": {
+          "precision": 0.6071,
+          "recall": 0.5484,
+          "f1": 0.5763,
+          "n": 31
+        },
+        "serousOtitis": {
+          "precision": 0.6154,
+          "recall": 0.5517,
+          "f1": 0.5818,
+          "n": 29
+        },
+        "serousOtitisRetraction": {
+          "precision": 0.9333,
+          "recall": 0.8235,
+          "f1": 0.875,
+          "n": 17
+        },
+        "ventilationTube": {
+          "precision": 1.0,
+          "recall": 0.9167,
+          "f1": 0.9565,
+          "n": 12
+        }
+      },
+      "confusion": [
+        [
+          17,
+          1,
+          0,
+          0,
+          0,
+          6,
+          0,
+          0
+        ],
+        [
+          3,
+          78,
+          4,
+          1,
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          440,
+          3,
+          5,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          7,
+          47,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          14,
+          0,
+          17,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          10,
+          0,
+          0,
+          16,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          2,
+          14,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          11
+        ]
+      ],
+      "hyperparameters": {
+        "learning_rate": 0.1,
+        "max_iter": 300,
+        "early_stopping": false
+      },
+      "cv_balanced_accuracy": null,
+      "fit_time_s": 27.2582
+    },
+    "svm": {
+      "name": "SVM (RBF)",
+      "balanced_accuracy": 0.8053,
+      "macro_f1": 0.8237,
+      "accuracy": 0.9059,
+      "train_balanced_accuracy": 0.9974,
+      "train_macro_f1": 0.9858,
+      "per_class": {
+        "acuteOtitis": {
+          "precision": 0.7727,
+          "recall": 0.7083,
+          "f1": 0.7391,
+          "n": 24
+        },
+        "noTM": {
+          "precision": 0.9419,
+          "recall": 0.9,
+          "f1": 0.9205,
+          "n": 90
+        },
+        "normal": {
+          "precision": 0.9393,
+          "recall": 0.958,
+          "f1": 0.9485,
+          "n": 452
+        },
+        "perforation": {
+          "precision": 0.8947,
+          "recall": 0.8947,
+          "f1": 0.8947,
+          "n": 57
+        },
+        "retraction": {
+          "precision": 0.6061,
+          "recall": 0.6452,
+          "f1": 0.625,
+          "n": 31
+        },
+        "serousOtitis": {
+          "precision": 0.6786,
+          "recall": 0.6552,
+          "f1": 0.6667,
+          "n": 29
+        },
+        "serousOtitisRetraction": {
+          "precision": 0.9286,
+          "recall": 0.7647,
+          "f1": 0.8387,
+          "n": 17
+        },
+        "ventilationTube": {
+          "precision": 1.0,
+          "recall": 0.9167,
+          "f1": 0.9565,
+          "n": 12
+        }
+      },
+      "confusion": [
+        [
+          17,
+          1,
+          0,
+          0,
+          0,
+          6,
+          0,
+          0
+        ],
+        [
+          2,
+          81,
+          4,
+          1,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          2,
+          433,
+          4,
+          10,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          5,
+          51,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          11,
+          0,
+          20,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          7,
+          0,
+          0,
+          19,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          13,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          11
+        ]
+      ],
+      "hyperparameters": {
+        "kernel": "rbf",
+        "C": 8.0,
+        "gamma": "scale",
+        "class_weight": "balanced"
+      },
+      "cv_balanced_accuracy": null,
+      "fit_time_s": 7.364
+    },
+    "mlp": {
+      "name": "MLP",
+      "balanced_accuracy": 0.7639,
+      "macro_f1": 0.7757,
+      "accuracy": 0.8989,
+      "train_balanced_accuracy": 0.9611,
+      "train_macro_f1": 0.9565,
+      "per_class": {
+        "acuteOtitis": {
+          "precision": 0.7083,
+          "recall": 0.7083,
+          "f1": 0.7083,
+          "n": 24
+        },
+        "noTM": {
+          "precision": 0.9518,
+          "recall": 0.8778,
+          "f1": 0.9133,
+          "n": 90
+        },
+        "normal": {
+          "precision": 0.9481,
+          "recall": 0.969,
+          "f1": 0.9584,
+          "n": 452
+        },
+        "perforation": {
+          "precision": 0.8571,
+          "recall": 0.8421,
+          "f1": 0.8496,
+          "n": 57
+        },
+        "retraction": {
+          "precision": 0.6129,
+          "recall": 0.6129,
+          "f1": 0.6129,
+          "n": 31
+        },
+        "serousOtitis": {
+          "precision": 0.6333,
+          "recall": 0.6552,
+          "f1": 0.6441,
+          "n": 29
+        },
+        "serousOtitisRetraction": {
+          "precision": 0.6,
+          "recall": 0.5294,
+          "f1": 0.5625,
+          "n": 17
+        },
+        "ventilationTube": {
+          "precision": 1.0,
+          "recall": 0.9167,
+          "f1": 0.9565,
+          "n": 12
+        }
+      },
+      "confusion": [
+        [
+          17,
+          1,
+          0,
+          0,
+          0,
+          5,
+          1,
+          0
+        ],
+        [
+          2,
+          79,
+          4,
+          3,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          2,
+          438,
+          4,
+          3,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          6,
+          48,
+          3,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          8,
+          0,
+          19,
+          0,
+          4,
+          0
+        ],
+        [
+          2,
+          0,
+          6,
+          0,
+          1,
+          19,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          3,
+          4,
+          9,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          11
+        ]
+      ],
+      "hyperparameters": {
+        "hidden": [
+          128,
+          64
+        ],
+        "dropout": 0.3,
+        "lr": 0.0003,
+        "class_weight": "none",
+        "epochs": 22,
+        "batch_size": 256,
+        "optimizer": "Adam",
+        "loss": "CrossEntropyLoss"
+      },
+      "cv_balanced_accuracy": null,
+      "fit_time_s": 5.3348
+    },
+    "deep": {
+      "name": "Fine-tuned ResNet18 (deep)",
+      "balanced_accuracy": 0.8042,
+      "macro_f1": 0.7424,
+      "accuracy": 0.8638,
+      "train_balanced_accuracy": 0.934,
+      "train_macro_f1": 0.8482,
+      "per_class": {
+        "acuteOtitis": {
+          "precision": 0.6087,
+          "recall": 0.5833,
+          "f1": 0.5957,
+          "n": 24
+        },
+        "noTM": {
+          "precision": 0.9167,
+          "recall": 0.8556,
+          "f1": 0.8851,
+          "n": 90
+        },
+        "normal": {
+          "precision": 0.9757,
+          "recall": 0.8894,
+          "f1": 0.9306,
+          "n": 452
+        },
+        "perforation": {
+          "precision": 0.8333,
+          "recall": 0.8772,
+          "f1": 0.8547,
+          "n": 57
+        },
+        "retraction": {
+          "precision": 0.4737,
+          "recall": 0.871,
+          "f1": 0.6136,
+          "n": 31
+        },
+        "serousOtitis": {
+          "precision": 0.5349,
+          "recall": 0.7931,
+          "f1": 0.6389,
+          "n": 29
+        },
+        "serousOtitisRetraction": {
+          "precision": 0.8462,
+          "recall": 0.6471,
+          "f1": 0.7333,
+          "n": 17
+        },
+        "ventilationTube": {
+          "precision": 0.55,
+          "recall": 0.9167,
+          "f1": 0.6875,
+          "n": 12
+        }
+      },
+      "confusion": [
+        [
+          14,
+          1,
+          0,
+          0,
+          0,
+          8,
+          0,
+          1
+        ],
+        [
+          1,
+          77,
+          2,
+          2,
+          5,
+          1,
+          1,
+          1
+        ],
+        [
+          6,
+          4,
+          402,
+          6,
+          19,
+          9,
+          0,
+          6
+        ],
+        [
+          0,
+          1,
+          3,
+          50,
+          2,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          2,
+          1,
+          27,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          3,
+          0,
+          1,
+          23,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          3,
+          2,
+          11,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          11
+        ]
+      ],
+      "hyperparameters": {
+        "backbone": "ResNet18, ImageNet weights, all layers fine-tuned on train (U5)",
+        "input": "224x224",
+        "head": "linear 512 -> 8",
+        "loss": "class-weighted cross-entropy",
+        "optimizer": "Adam lr 1e-4, wd 1e-4"
+      },
+      "cv_balanced_accuracy": null,
+      "fit_time_s": null
+    }
+  },
+  "reproduction": {
+    "knn": {
+      "source": "U5 (bal), U6 refit (F1)",
+      "balanced_accuracy": {
+        "recorded": 0.8112,
+        "now": 0.8112,
+        "status": "match",
+        "delta": -0.0
+      },
+      "macro_f1": {
+        "recorded": 0.7686,
+        "now": 0.7686,
+        "status": "match",
+        "delta": 0.0
+      }
+    },
+    "lr": {
+      "source": "U5",
+      "balanced_accuracy": {
+        "recorded": 0.819,
+        "now": 0.819,
+        "status": "match",
+        "delta": 0.0
+      },
+      "macro_f1": {
+        "recorded": null,
+        "now": 0.7882,
+        "status": "not recorded",
+        "delta": null
+      }
+    },
+    "tree": {
+      "source": "U5 (bal), U6 refit (F1)",
+      "balanced_accuracy": {
+        "recorded": 0.7566,
+        "now": 0.7566,
+        "status": "match",
+        "delta": -0.0
+      },
+      "macro_f1": {
+        "recorded": 0.6718,
+        "now": 0.6718,
+        "status": "match",
+        "delta": 0.0
+      }
+    },
+    "rf": {
+      "source": "U5",
+      "balanced_accuracy": {
+        "recorded": 0.8045,
+        "now": 0.8045,
+        "status": "match",
+        "delta": -0.0
+      },
+      "macro_f1": {
+        "recorded": 0.7957,
+        "now": 0.7957,
+        "status": "match",
+        "delta": 0.0
+      }
+    },
+    "gb": {
+      "source": "U5",
+      "balanced_accuracy": {
+        "recorded": 0.7767,
+        "now": 0.7767,
+        "status": "match",
+        "delta": -0.0
+      },
+      "macro_f1": {
+        "recorded": 0.8053,
+        "now": 0.8053,
+        "status": "match",
+        "delta": -0.0
+      }
+    },
+    "svm": {
+      "source": "U6",
+      "balanced_accuracy": {
+        "recorded": 0.804,
+        "now": 0.8053,
+        "status": "MISMATCH",
+        "delta": 0.0013
+      },
+      "macro_f1": {
+        "recorded": 0.8247,
+        "now": 0.8237,
+        "status": "MISMATCH",
+        "delta": -0.001
+      }
+    },
+    "mlp": {
+      "source": "U8",
+      "balanced_accuracy": {
+        "recorded": 0.7639,
+        "now": 0.7639,
+        "status": "match",
+        "delta": 0.0
+      },
+      "macro_f1": {
+        "recorded": 0.7757,
+        "now": 0.7757,
+        "status": "match",
+        "delta": 0.0
+      }
+    },
+    "deep": {
+      "source": "U8/U10",
+      "balanced_accuracy": {
+        "recorded": 0.8042,
+        "now": 0.8042,
+        "status": "match",
+        "delta": -0.0
+      },
+      "macro_f1": {
+        "recorded": 0.7424,
+        "now": 0.7424,
+        "status": "match",
+        "delta": 0.0
+      }
+    }
+  },
+  "n_parameters": {
+    "deep": 11180616,
+    "mlp": 74440
+  },
+  "mlp_seed_balanced_accuracy": {
+    "470": 0.7639,
+    "471": 0.7493,
+    "472": 0.7742,
+    "473": 0.7587,
+    "474": 0.7479
+  },
+  "bootstrap": {
+    "resamples": 2000,
+    "seed": 470,
+    "per_method": {
+      "knn": {
+        "balanced_accuracy_ci95": [
+          0.7585,
+          0.8611
+        ],
+        "macro_f1_ci95": [
+          0.718,
+          0.8111
+        ]
+      },
+      "lr": {
+        "balanced_accuracy_ci95": [
+          0.7679,
+          0.8676
+        ],
+        "macro_f1_ci95": [
+          0.7386,
+          0.8313
+        ]
+      },
+      "tree": {
+        "balanced_accuracy_ci95": [
+          0.7015,
+          0.8128
+        ],
+        "macro_f1_ci95": [
+          0.6194,
+          0.7155
+        ]
+      },
+      "rf": {
+        "balanced_accuracy_ci95": [
+          0.7514,
+          0.8575
+        ],
+        "macro_f1_ci95": [
+          0.745,
+          0.8414
+        ]
+      },
+      "gb": {
+        "balanced_accuracy_ci95": [
+          0.7236,
+          0.8278
+        ],
+        "macro_f1_ci95": [
+          0.7564,
+          0.8475
+        ]
+      },
+      "svm": {
+        "balanced_accuracy_ci95": [
+          0.7514,
+          0.8558
+        ],
+        "macro_f1_ci95": [
+          0.7749,
+          0.8639
+        ]
+      },
+      "mlp": {
+        "balanced_accuracy_ci95": [
+          0.709,
+          0.8185
+        ],
+        "macro_f1_ci95": [
+          0.7234,
+          0.8238
+        ]
+      },
+      "deep": {
+        "balanced_accuracy_ci95": [
+          0.7498,
+          0.8548
+        ],
+        "macro_f1_ci95": [
+          0.6846,
+          0.7912
+        ]
+      }
+    },
+    "vs_lr_balanced_accuracy": {
+      "knn": {
+        "diff": -0.0078,
+        "ci95": [
+          -0.0413,
+          0.0244
+        ],
+        "p_better": 0.325
+      },
+      "lr": {
+        "diff": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_better": 0.0
+      },
+      "tree": {
+        "diff": -0.0624,
+        "ci95": [
+          -0.1109,
+          -0.0178
+        ],
+        "p_better": 0.003
+      },
+      "rf": {
+        "diff": -0.0145,
+        "ci95": [
+          -0.0447,
+          0.014
+        ],
+        "p_better": 0.1735
+      },
+      "gb": {
+        "diff": -0.0423,
+        "ci95": [
+          -0.0761,
+          -0.0095
+        ],
+        "p_better": 0.007
+      },
+      "svm": {
+        "diff": -0.0137,
+        "ci95": [
+          -0.0416,
+          0.0118
+        ],
+        "p_better": 0.162
+      },
+      "mlp": {
+        "diff": -0.0551,
+        "ci95": [
+          -0.0894,
+          -0.0226
+        ],
+        "p_better": 0.0005
+      },
+      "deep": {
+        "diff": -0.0148,
+        "ci95": [
+          -0.0498,
+          0.0161
+        ],
+        "p_better": 0.1975
+      }
+    },
+    "vs_svm_macro_f1": {
+      "knn": {
+        "diff": -0.0551,
+        "ci95": [
+          -0.0892,
+          -0.0205
+        ],
+        "p_better": 0.0
+      },
+      "lr": {
+        "diff": -0.0355,
+        "ci95": [
+          -0.0645,
+          -0.006
+        ],
+        "p_better": 0.0085
+      },
+      "tree": {
+        "diff": -0.1519,
+        "ci95": [
+          -0.1997,
+          -0.104
+        ],
+        "p_better": 0.0
+      },
+      "rf": {
+        "diff": -0.028,
+        "ci95": [
+          -0.0589,
+          0.0034
+        ],
+        "p_better": 0.039
+      },
+      "gb": {
+        "diff": -0.0184,
+        "ci95": [
+          -0.0443,
+          0.0077
+        ],
+        "p_better": 0.086
+      },
+      "svm": {
+        "diff": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_better": 0.0
+      },
+      "mlp": {
+        "diff": -0.048,
+        "ci95": [
+          -0.0852,
+          -0.015
+        ],
+        "p_better": 0.005
+      },
+      "deep": {
+        "diff": -0.0813,
+        "ci95": [
+          -0.1256,
+          -0.0413
+        ],
+        "p_better": 0.0
+      }
+    },
+    "deep_vs": {
+      "knn": {
+        "balanced_accuracy": {
+          "diff": -0.007,
+          "ci95": [
+            -0.0482,
+            0.0354
+          ]
+        },
+        "macro_f1": {
+          "diff": -0.0262,
+          "ci95": [
+            -0.0726,
+            0.0196
+          ]
+        }
+      },
+      "lr": {
+        "balanced_accuracy": {
+          "diff": -0.0148,
+          "ci95": [
+            -0.0498,
+            0.0161
+          ]
+        },
+        "macro_f1": {
+          "diff": -0.0458,
+          "ci95": [
+            -0.0872,
+            -0.0067
+          ]
+        }
+      },
+      "tree": {
+        "balanced_accuracy": {
+          "diff": 0.0476,
+          "ci95": [
+            -0.0041,
+            0.1014
+          ]
+        },
+        "macro_f1": {
+          "diff": 0.0706,
+          "ci95": [
+            0.0203,
+            0.1203
+          ]
+        }
+      },
+      "rf": {
+        "balanced_accuracy": {
+          "diff": -0.0003,
+          "ci95": [
+            -0.0342,
+            0.034
+          ]
+        },
+        "macro_f1": {
+          "diff": -0.0533,
+          "ci95": [
+            -0.0964,
+            -0.0147
+          ]
+        }
+      },
+      "gb": {
+        "balanced_accuracy": {
+          "diff": 0.0275,
+          "ci95": [
+            -0.0148,
+            0.0705
+          ]
+        },
+        "macro_f1": {
+          "diff": -0.0629,
+          "ci95": [
+            -0.1099,
+            -0.0194
+          ]
+        }
+      },
+      "svm": {
+        "balanced_accuracy": {
+          "diff": -0.0011,
+          "ci95": [
+            -0.039,
+            0.0354
+          ]
+        },
+        "macro_f1": {
+          "diff": -0.0813,
+          "ci95": [
+            -0.1256,
+            -0.0413
+          ]
+        }
+      },
+      "mlp": {
+        "balanced_accuracy": {
+          "diff": 0.0403,
+          "ci95": [
+            0.0031,
+            0.0801
+          ]
+        },
+        "macro_f1": {
+          "diff": -0.0333,
+          "ci95": [
+            -0.0801,
+            0.0109
+          ]
+        }
+      }
+    },
+    "rank1_share_balanced_accuracy": {
+      "knn": 0.2515,
+      "lr": 0.4905,
+      "tree": 0.0015,
+      "rf": 0.0695,
+      "gb": 0.001,
+      "svm": 0.071,
+      "mlp": 0.0,
+      "deep": 0.115
+    },
+    "rank1_share_macro_f1": {
+      "knn": 0.0,
+      "lr": 0.0045,
+      "tree": 0.0,
+      "rf": 0.032,
+      "gb": 0.079,
+      "svm": 0.8805,
+      "mlp": 0.004,
+      "deep": 0.0
+    }
+  },
+  "errors": {
+    "hist_all": [
+      507,
+      77,
+      31,
+      12,
+      16,
+      12,
+      9,
+      20,
+      28
+    ],
+    "hist_by_class": {
+      "acuteOtitis": [
+        13,
+        3,
+        1,
+        0,
+        0,
+        0,
+        0,
+        6,
+        1
+      ],
+      "noTM": [
+        71,
+        6,
+        0,
+        1,
+        1,
+        2,
+        2,
+        3,
+        4
+      ],
+      "normal": [
+        339,
+        56,
+        18,
+        5,
+        9,
+        6,
+        6,
+        4,
+        9
+      ],
+      "perforation": [
+        38,
+        6,
+        4,
+        2,
+        1,
+        1,
+        1,
+        2,
+        2
+      ],
+      "retraction": [
+        13,
+        3,
+        4,
+        3,
+        2,
+        1,
+        0,
+        2,
+        3
+      ],
+      "serousOtitis": [
+        15,
+        1,
+        1,
+        0,
+        3,
+        2,
+        0,
+        2,
+        5
+      ],
+      "serousOtitisRetraction": [
+        8,
+        1,
+        3,
+        1,
+        0,
+        0,
+        0,
+        1,
+        3
+      ],
+      "ventilationTube": [
+        10,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "oracle_accuracy_any_correct": 0.9607,
+    "all_wrong": 28,
+    "all_right": 507,
+    "all_wrong_pairs": [
+      {
+        "true": "retraction",
+        "pred": "normal",
+        "n": 3
+      },
+      {
+        "true": "normal",
+        "pred": "perforation",
+        "n": 3
+      },
+      {
+        "true": "normal",
+        "pred": "retraction",
+        "n": 3
+      },
+      {
+        "true": "normal",
+        "pred": "serousOtitis",
+        "n": 2
+      },
+      {
+        "true": "serousOtitisRetraction",
+        "pred": "serousOtitis",
+        "n": 2
+      },
+      {
+        "true": "serousOtitis",
+        "pred": "normal",
+        "n": 2
+      },
+      {
+        "true": "noTM",
+        "pred": "acuteOtitis",
+        "n": 2
+      },
+      {
+        "true": "perforation",
+        "pred": "normal",
+        "n": 2
+      },
+      {
+        "true": "noTM",
+        "pred": "perforation",
+        "n": 1
+      },
+      {
+        "true": "serousOtitis",
+        "pred": "acuteOtitis",
+        "n": 1
+      },
+      {
+        "true": "serousOtitis",
+        "pred": "retraction",
+        "n": 1
+      },
+      {
+        "true": "serousOtitisRetraction",
+        "pred": "perforation",
+        "n": 1
+      },
+      {
+        "true": "normal",
+        "pred": "noTM",
+        "n": 1
+      },
+      {
+        "true": "ventilationTube",
+        "pred": "noTM",
+        "n": 1
+      },
+      {
+        "true": "noTM",
+        "pred": "retraction",
+        "n": 1
+      },
+      {
+        "true": "acuteOtitis",
+        "pred": "noTM",
+        "n": 1
+      },
+      {
+        "true": "serousOtitis",
+        "pred": "serousOtitisRetraction",
+        "n": 1
+      }
+    ],
+    "all_wrong_same_label": 17,
+    "jaccard": [
+      [
+        1.0,
+        0.5446,
+        0.3757,
+        0.65,
+        0.4771,
+        0.5294,
+        0.4636,
+        0.563
+      ],
+      [
+        0.5446,
+        1.0,
+        0.3943,
+        0.6327,
+        0.5146,
+        0.5895,
+        0.5918,
+        0.6161
+      ],
+      [
+        0.3757,
+        0.3943,
+        1.0,
+        0.3486,
+        0.2747,
+        0.2753,
+        0.2889,
+        0.3967
+      ],
+      [
+        0.65,
+        0.6327,
+        0.3486,
+        1.0,
+        0.5745,
+        0.6437,
+        0.5417,
+        0.6476
+      ],
+      [
+        0.4771,
+        0.5146,
+        0.2747,
+        0.5745,
+        1.0,
+        0.6951,
+        0.6744,
+        0.4202
+      ],
+      [
+        0.5294,
+        0.5895,
+        0.2753,
+        0.6437,
+        0.6951,
+        1.0,
+        0.6163,
+        0.4775
+      ],
+      [
+        0.4636,
+        0.5918,
+        0.2889,
+        0.5417,
+        0.6744,
+        0.6163,
+        1.0,
+        0.4322
+      ],
+      [
+        0.563,
+        0.6161,
+        0.3967,
+        0.6476,
+        0.4202,
+        0.4775,
+        0.4322,
+        1.0
+      ]
+    ],
+    "disagreement": [
+      [
+        0.0,
+        0.0843,
+        0.1854,
+        0.059,
+        0.0955,
+        0.0815,
+        0.0913,
+        0.0787
+      ],
+      [
+        0.0843,
+        0.0,
+        0.1728,
+        0.059,
+        0.0829,
+        0.0688,
+        0.0674,
+        0.073
+      ],
+      [
+        0.1854,
+        0.1728,
+        0.0,
+        0.184,
+        0.2149,
+        0.2065,
+        0.2051,
+        0.184
+      ],
+      [
+        0.059,
+        0.059,
+        0.184,
+        0.0,
+        0.0632,
+        0.0492,
+        0.0688,
+        0.0618
+      ],
+      [
+        0.0955,
+        0.0829,
+        0.2149,
+        0.0632,
+        0.0,
+        0.0393,
+        0.0506,
+        0.111
+      ],
+      [
+        0.0815,
+        0.0688,
+        0.2065,
+        0.0492,
+        0.0393,
+        0.0,
+        0.059,
+        0.0941
+      ],
+      [
+        0.0913,
+        0.0674,
+        0.2051,
+        0.0688,
+        0.0506,
+        0.059,
+        0.0,
+        0.1025
+      ],
+      [
+        0.0787,
+        0.073,
+        0.184,
+        0.0618,
+        0.111,
+        0.0941,
+        0.1025,
+        0.0
+      ]
+    ],
+    "mean_jaccard": 0.5089,
+    "mean_disagreement": 0.1033,
+    "top_confusions_all_methods": [
+      {
+        "true": "normal",
+        "pred": "retraction",
+        "count_over_8_methods": 129,
+        "row_rate": 0.0357
+      },
+      {
+        "true": "normal",
+        "pred": "serousOtitis",
+        "count_over_8_methods": 54,
+        "row_rate": 0.0149
+      },
+      {
+        "true": "retraction",
+        "pred": "normal",
+        "count_over_8_methods": 47,
+        "row_rate": 0.1895
+      },
+      {
+        "true": "normal",
+        "pred": "perforation",
+        "count_over_8_methods": 44,
+        "row_rate": 0.0122
+      },
+      {
+        "true": "serousOtitis",
+        "pred": "normal",
+        "count_over_8_methods": 44,
+        "row_rate": 0.1897
+      },
+      {
+        "true": "acuteOtitis",
+        "pred": "serousOtitis",
+        "count_over_8_methods": 43,
+        "row_rate": 0.224
+      },
+      {
+        "true": "normal",
+        "pred": "acuteOtitis",
+        "count_over_8_methods": 34,
+        "row_rate": 0.0094
+      },
+      {
+        "true": "normal",
+        "pred": "noTM",
+        "count_over_8_methods": 32,
+        "row_rate": 0.0088
+      },
+      {
+        "true": "perforation",
+        "pred": "normal",
+        "count_over_8_methods": 31,
+        "row_rate": 0.068
+      },
+      {
+        "true": "noTM",
+        "pred": "retraction",
+        "count_over_8_methods": 29,
+        "row_rate": 0.0403
+      }
+    ],
+    "named_pairs": {
+      "knn": {
+        "serousOtitis->normal": 0.1379,
+        "acuteOtitis->serousOtitis": 0.1667
+      },
+      "lr": {
+        "serousOtitis->normal": 0.1724,
+        "acuteOtitis->serousOtitis": 0.1667
+      },
+      "tree": {
+        "serousOtitis->normal": 0.069,
+        "acuteOtitis->serousOtitis": 0.1667
+      },
+      "rf": {
+        "serousOtitis->normal": 0.2414,
+        "acuteOtitis->serousOtitis": 0.25
+      },
+      "gb": {
+        "serousOtitis->normal": 0.3448,
+        "acuteOtitis->serousOtitis": 0.25
+      },
+      "svm": {
+        "serousOtitis->normal": 0.2414,
+        "acuteOtitis->serousOtitis": 0.25
+      },
+      "mlp": {
+        "serousOtitis->normal": 0.2069,
+        "acuteOtitis->serousOtitis": 0.2083
+      },
+      "deep": {
+        "serousOtitis->normal": 0.1034,
+        "acuteOtitis->serousOtitis": 0.3333
+      }
+    },
+    "majority_vote_post_hoc": {
+      "balanced_accuracy": 0.8291,
+      "macro_f1": 0.8122,
+      "accuracy": 0.8975
+    }
+  },
+  "deep_confidence": {
+    "ece_10bins": 0.0336,
+    "bins": [
+      {
+        "lo": 0.2,
+        "hi": 0.3,
+        "n": 1,
+        "accuracy": 1.0,
+        "mean_conf": 0.2939
+      },
+      {
+        "lo": 0.3,
+        "hi": 0.4,
+        "n": 13,
+        "accuracy": 0.4615,
+        "mean_conf": 0.3417
+      },
+      {
+        "lo": 0.4,
+        "hi": 0.5,
+        "n": 37,
+        "accuracy": 0.5405,
+        "mean_conf": 0.4568
+      },
+      {
+        "lo": 0.5,
+        "hi": 0.6,
+        "n": 33,
+        "accuracy": 0.5455,
+        "mean_conf": 0.5505
+      },
+      {
+        "lo": 0.6,
+        "hi": 0.7,
+        "n": 32,
+        "accuracy": 0.5938,
+        "mean_conf": 0.6513
+      },
+      {
+        "lo": 0.7,
+        "hi": 0.8,
+        "n": 53,
+        "accuracy": 0.7736,
+        "mean_conf": 0.7465
+      },
+      {
+        "lo": 0.8,
+        "hi": 0.9,
+        "n": 59,
+        "accuracy": 0.7627,
+        "mean_conf": 0.8575
+      },
+      {
+        "lo": 0.9,
+        "hi": 1.0,
+        "n": 484,
+        "accuracy": 0.9607,
+        "mean_conf": 0.9805
+      }
+    ],
+    "mean_conf_correct": 0.9101,
+    "mean_conf_wrong": 0.6765,
+    "acc_bottom_quartile": 0.6124,
+    "acc_top_quartile": 0.9888,
+    "deep_conf_vs_n_wrong_spearman": -0.6445
+  },
+  "runtime_s": 284.1201
+}
